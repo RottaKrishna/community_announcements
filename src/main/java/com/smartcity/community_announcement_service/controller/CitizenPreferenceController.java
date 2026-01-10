@@ -21,12 +21,11 @@ public class CitizenPreferenceController {
 
     @PostMapping("/area")
     public CitizenAreaPreference saveOrUpdateAreaPreference(
-            @RequestParam String citizenId,
             @RequestParam Long areaId,
             @RequestParam boolean optIn
     ) {
+        System.out.println(">>> Controller HIT: areaId=" + areaId + ", optIn=" + optIn);
         return preferenceService.saveOrUpdatePreference(
-                citizenId,
                 areaId,
                 optIn
         );

@@ -6,6 +6,7 @@ import com.smartcity.community_announcement_service.entity.Area;
 import com.smartcity.community_announcement_service.entity.CitizenAreaPreference;
 import com.smartcity.community_announcement_service.repository.AreaRepository;
 import com.smartcity.community_announcement_service.repository.CitizenAreaPreferenceRepository;
+import com.smartcity.community_announcement_service.security.UserContext;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -23,10 +24,18 @@ public class CitizenPreferenceService {
     }
 
     public CitizenAreaPreference saveOrUpdatePreference(
-            String citizenId,
             Long areaId,
             boolean optIn
     ) {
+        UserContext userContext = UserContext.get();
+        if (userContext == null || userContext.getUserId() == null) {
+            throw new IllegalStateException("User authentication required. Please provide a valid authentication token.");
+        }
+        
+        String citizenId = userContext.getUserId();
+
+
+
         CitizenAreaPreference preference =
                 preferenceRepository.findByCitizenId(citizenId)
                         .orElse(new CitizenAreaPreference());

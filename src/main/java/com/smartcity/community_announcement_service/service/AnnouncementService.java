@@ -178,7 +178,12 @@ public class AnnouncementService {
 //                .orElse(cityAnnouncements);
 //    }
 public List<AnnouncementResponseDto> getAnnouncementsForCitizen() {
-    String citizenId = UserContext.get().getUserId();
+    UserContext userContext = UserContext.get();
+    if (userContext == null || userContext.getUserId() == null) {
+        throw new IllegalStateException("User authentication required. Please provide a valid authentication token.");
+    }
+    
+    String citizenId = userContext.getUserId();
 
 
     LocalDateTime now = LocalDateTime.now();
@@ -227,6 +232,7 @@ public List<AnnouncementResponseDto> getAnnouncementsForCitizen() {
         dto.setScope(announcement.getScope());
         dto.setStartTime(announcement.getStartTime());
         dto.setEndTime(announcement.getEndTime());
+        dto.setCreatedAt(announcement.getCreatedAt());
 
         if (announcement.getArea() != null) {
             dto.setAreaName(announcement.getArea().getName());

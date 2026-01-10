@@ -19,6 +19,7 @@ public class AnnouncementResponseDto {
     private String areaName;       // null for CITY
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+    private LocalDateTime createdAt; // announcement created time
     private String state;          // ACTIVE / UPCOMING / EXPIRED
 }
 
